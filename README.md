@@ -5,49 +5,49 @@ Designed to solve common developer pain points: pagination, name resolution, arg
 
 ## Installation
 
-\`\`\`bash
+```bash
 npm install sui-easy-sdk @mysten/sui @mysten/bcs
-\`\`\`
+```
 
 ## Publishing to NPM
 
 1.  Build the project:
-    \`\`\`bash
+    ```bash
     npm run build
-    \`\`\`
+    ```
 2.  Login to NPM:
-    \`\`\`bash
+    ```bash
     npm login
-    \`\`\`
+    ```
 3.  Publish:
     -   **If you have 2FA enabled (likely):**
-        \`\`\`bash
+        ```bash
         npm publish --access public --otp=YOUR_OTP_CODE
-        \`\`\`
+        ```
     -   Otherwise:
-        \`\`\`bash
+        ```bash
         npm publish --access public
-        \`\`\`
+        ```
 
 ## Core Features
 
 ### 1. Universal Naming
 **Every method** that accepts an address also accepts a `.sui` name.
-\`\`\`typescript
+```typescript
 const objects = await client.getAllOwnedObjects('demo.sui');
-\`\`\`
+```
 
 ### 2. Auto-Pagination
 Never write a `while(hasNextPage)` loop again.
-\`\`\`typescript
+```typescript
 const allCoins = await CoinUtils.selectCoins(client, 'demo.sui', 500n, '0x...::type', 'all');
-\`\`\`
+```
 
 ### 3. Fluent Transaction Builder
 Auto-wraps `number` -> `u64`, `string` -> `Pure` or `Object`, performs async name resolution.
-\`\`\`typescript
+```typescript
 await builder.moveCallWithResolving(client, 'pkg::mod::fn', ['friend.sui', 100]);
-\`\`\`
+```
 
 ---
 
@@ -112,9 +112,9 @@ Wraps `Transaction`.
 ### Buying an NFT with Kiosk and Names
 See `examples/showcase.ts` for the full code.
 
-\`\`\`typescript
+```typescript
 const { selectedCoins } = await CoinUtils.selectCoins(client, 'buyer.sui', price);
 const [payment] = CoinUtils.createCoinInput(builder.tx, selectedCoins, price, SUI_TYPE);
 
 await builder.moveCallWithResolving(client, 'mkt::buy', ['kiosk.sui', payment]);
-\`\`\`
+```
