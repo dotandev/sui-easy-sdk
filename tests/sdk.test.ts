@@ -88,7 +88,9 @@ describe('CoinUtils', () => {
 
         try {
             await CoinUtils.selectCoins(mockClient, 'demo.sui', 100n);
-        } catch (e) { } // will fail on balance, but we check if resolve called
+        } catch (e) {
+            // will fail on balance, but we check if resolve called
+        }
 
         expect(mockClient.resolveNameServiceAddress).toHaveBeenCalledWith({ name: 'demo.sui' });
     });
