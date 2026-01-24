@@ -122,4 +122,15 @@ describe('DataUtils', () => {
         const back = DataUtils.fromHex(hex);
         expect(back).toEqual(bytes);
     });
+
+    it('should format address', () => {
+        const addr = '0x1234567890abcdef1234567890abcdef12345678';
+        const formatted = DataUtils.formatAddress(addr); // default 6...4
+        expect(formatted).toBe('0x1234...5678');
+    });
+
+    it('should validate struct tags', () => {
+        expect(DataUtils.isValidStructTag('0x2::sui::SUI')).toBe(true);
+        expect(DataUtils.isValidStructTag('invalid')).toBe(false);
+    });
 });

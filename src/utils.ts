@@ -59,4 +59,23 @@ export class DataUtils {
     static fromBase64(b64: string): Uint8Array {
         return fromB64(b64);
     }
+
+    /**
+     * Formats an address for display (e.g. 0x1234...5678).
+     * @param addr The address to format
+     * @param startChars Number of characters to keep at start (default 6)
+     * @param endChars Number of characters to keep at end (default 4)
+     */
+    static formatAddress(addr: string, startChars = 6, endChars = 4): string {
+        if (!addr || addr.length <= startChars + endChars) return addr;
+        return `${addr.slice(0, startChars)}...${addr.slice(-endChars)}`;
+    }
+
+    /**
+     * Checks if a string looks like a valid Struct Tag (pkg::mod::type).
+     */
+    static isValidStructTag(tag: string): boolean {
+        // Basic regex for 0x...::module::Type
+        return /^0x[a-fA-F0-9]+::\w+::\w+/.test(tag);
+    }
 }

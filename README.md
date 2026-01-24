@@ -105,6 +105,8 @@ Wraps `Transaction`.
 -   `vectorU8ToString(bytes)`: Decodes bytes.
 -   `toHex(bytes)`, `fromHex(str)`: Hex utils.
 -   `normalizeAddress(addr)`: 0x-padding.
+-   `formatAddress(addr)`: Truncates for display (e.g. `0x12...34`).
+-   `isValidStructTag(str)`: Validates struct format.
 
 ---
 
