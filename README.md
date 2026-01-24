@@ -8,7 +8,8 @@ Designed to solve common developer pain points: pagination, name resolution, arg
 ```bash
 npm install sui-easy-sdk @mysten/sui @mysten/bcs
 ```
-
+<!-- 
+<!-- 
 ## Publishing to NPM
 
 1.  Build the project:
@@ -27,7 +28,7 @@ npm install sui-easy-sdk @mysten/sui @mysten/bcs
     -   Otherwise:
         ```bash
         npm publish --access public
-        ```
+        ``` --> -->
 
 ## Core Features
 
