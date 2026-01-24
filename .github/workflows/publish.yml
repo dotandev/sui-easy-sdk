@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # Needed to push the version bump back
+      id-token: write # Needed for NPM Trusted Publishing (OIDC)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +47,6 @@ jobs:
           git push
 
       - name: Publish to NPM
-        run: npm publish --access public
+        run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
