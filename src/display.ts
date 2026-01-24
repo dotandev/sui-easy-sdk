@@ -47,7 +47,7 @@ export class ObjectDisplayUtils {
      */
     static resolveImageUrl(display: any): string | null {
         if (!display) return null;
-        let url = display.image_url || display.img_url || display.url;
+        const url = display.image_url || display.img_url || display.url;
         if (!url) return null;
 
         if (url.startsWith('ipfs://')) {

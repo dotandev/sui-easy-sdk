@@ -32,7 +32,7 @@ export class CoinUtils {
 
         let hasNextPage = true;
         let nextCursor: string | null | undefined = null;
-        let allCoins: any[] = [];
+        const allCoins: any[] = [];
 
         // 1. Fetch ALL coins (or until safe limit)
         // In production, might want to limit this loop if user has 10k coins
