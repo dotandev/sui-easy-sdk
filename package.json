@@ -1,0 +1,36 @@
+{
+  "name": "sui-easy-sdk",
+  "version": "0.0.1",
+  "description": "A developer-friendly SDK for SUI blockchain interactions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "prepublishOnly": "npm run build",
+    "test": "vitest",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "sui",
+    "blockchain",
+    "sdk",
+    "typescript"
+  ],
+  "author": "dotandev",
+  "license": "MIT",
+  "dependencies": {
+    "@mysten/sui": "^1.21.1",
+    "@mysten/bcs": "^1.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.4",
+    "@types/node": "^22.10.7",
+    "ts-node": "^10.9.2"
+  }
+}
