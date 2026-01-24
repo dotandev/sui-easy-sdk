@@ -4,11 +4,7 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'src/**'
-      - 'package.json'
-      - 'README.md'
-      - '.github/**'
+  workflow_dispatch: # Allows manual triggering from GitHub UI
 
 jobs:
   build-and-publish:
