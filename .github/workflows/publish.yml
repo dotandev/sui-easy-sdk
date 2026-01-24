@@ -49,4 +49,5 @@ jobs:
 
       - name: Publish to NPM
         run: npm publish --access public --provenance
-        # No env needed, OIDC handles auth automatically via id-token permissions
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
