@@ -1,6 +1,6 @@
 {
   "name": "sui-easy-sdk",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "A developer-friendly SDK for SUI blockchain interactions",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
