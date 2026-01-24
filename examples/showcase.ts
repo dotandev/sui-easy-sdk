@@ -21,6 +21,12 @@ async function main() {
 
     console.log(`--- Starting Flow for user: ${user} ---`);
 
+
+
+
+
+
+
     // 2. Fetch Portfolio & Display
     try {
         console.log('Fetching portfolio...');
@@ -44,9 +50,19 @@ async function main() {
         console.warn('Could not fetch/display portfolio (User might not exist on mainnet)');
     }
 
+
+
+
+
+
+
+
     // 3. Prepare Transaction
     const builder = new AdvancedTxBuilder();
     const PAYMENT_AMOUNT = 1_000_000_000n; // 1 SUI
+
+
+
 
     // 4. Smart Coin Selection
     try {
@@ -67,6 +83,12 @@ async function main() {
             PAYMENT_AMOUNT,
             '0x2::sui::SUI'
         );
+
+
+
+
+
+
 
         // 5. Interact with Kiosk (e.g., buying or placing)
         // Let's simulate creating a Kiosk and placing the payment (as if it were an item, for demo syntax)
@@ -91,6 +113,10 @@ async function main() {
     } catch (e) {
         console.log('Transaction setup skipped (no coins/user).');
     }
+
+
+
+
 
     // 6. Final Build
     const tx = builder.build();
