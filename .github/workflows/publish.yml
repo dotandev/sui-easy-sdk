@@ -21,7 +21,7 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '20.x'
-          registry-url: 'https://registry.npmjs.org'
+          # No registry-url needed for OIDC/Trusted Publishing
 
       - name: Install Dependencies
         run: npm ci
@@ -48,5 +48,4 @@ jobs:
 
       - name: Publish to NPM
         run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # No env needed, OIDC handles auth automatically via id-token permissions

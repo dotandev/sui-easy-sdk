@@ -1,6 +1,7 @@
 # Setting up NPM Trusted Publishing
 
-Since creating a Classic Automation Token is difficult/deprecated, we will use **Trusted Publishing**. This is safer and easier.
+**Why this method?**
+NPM retired Classic Tokens in Dec 2025. **Trusted Publishing (OIDC)** is now the standard secure way to publish from CI/CD without managing secrets.
 
 ## 1. Go to NPM Website
 1.  Navigate to your package page: [https://www.npmjs.com/package/sui-easy-sdk](https://www.npmjs.com/package/sui-easy-sdk)
